@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تراث زهران | ZAHRAN HERITAGE</title>
+<meta name="claude:search" content="نسخة تجريبية تفاعلية من موقع «تراث زهران»: موسوعة تراثية بعشرة أقسام، بحث، حسابات، مفضلة، مسابقات ونقاط ومتصدرين، ولوحة مؤسس لإضافة المقالات وتعديلها مع سجل تعديلات. ألوان بنية وذهبية من اليمين إلى اليسار.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0805;--brown:#241309;--brown2:#3a2412;--gold:#d4aa55;--gold2:#f3d98b;--stone:#d8ccb4;--ivory:#f6f0e2;--line:#5a4020;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0805}}
+:root[data-theme="dark"]{--bg:#0e0805}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ivory);font-family:'Tajawal',Tahoma,sans-serif;line-height:1.9;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brown);z-index:30}
+a{color:var(--gold);text-decoration:none;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 4%;background:rgba(36,19,9,.95);border-bottom:1px solid var(--gold)}
+.logo{font-family:Amiri,serif;font-size:1.5rem;color:var(--gold2);font-weight:700}
+nav{display:flex;gap:14px;font-size:.88rem;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--stone)}nav a:hover{color:var(--gold2)}
+.hero{text-align:center;padding:60px 6% 90px;position:relative;overflow:hidden}
+.hero svg{display:none}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;direction:ltr;background:linear-gradient(#0e0805 0%,#2a1608 55%,#7a4b22 100%)}
+#bg svg{position:absolute;left:0;bottom:0;width:200%;height:46vh;animation:drift linear infinite}
+#bg .l1{height:52vh;animation-duration:140s;opacity:.85}#bg .l2{height:44vh;animation-duration:90s}#bg .l3{height:34vh;animation-duration:55s}
+#bg .cl{position:absolute;top:14%;left:0;width:200%;height:110px;background:radial-gradient(ellipse 130px 26px at 10% 50%,rgba(243,217,139,.13),transparent),radial-gradient(ellipse 190px 34px at 38% 30%,rgba(243,217,139,.09),transparent),radial-gradient(ellipse 150px 28px at 72% 65%,rgba(243,217,139,.11),transparent);background-size:50% 100%;background-repeat:repeat-x;animation:drift 70s linear infinite}
+#bg .w{animation:tw 3s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-50%)}}@keyframes tw{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#bg svg,#bg .cl,#bg .w{animation:none}}
+.hero>div{position:relative}
+h1{font-family:Amiri,serif;font-size:clamp(2.8rem,12vw,5.5rem);line-height:1.3;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#8f6a28);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:1.25rem;color:var(--stone);margin:4px 0 18px}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a0e06;padding:9px 22px;border-radius:14px;font-weight:800;border:0;font-family:inherit;font-size:1rem;margin:4px;transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,170,85,.4)}
+.btn.alt{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn.sm{padding:4px 14px;font-size:.85rem}
+form.row{display:flex;gap:8px;max-width:480px;margin:0 auto 12px}
+input,select,textarea{width:100%;padding:10px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--gold);background:rgba(14,8,5,.75);color:var(--ivory);font-family:inherit;font-size:1rem}
+form.row input{margin:0}
+main{max-width:1050px;margin:auto;padding:26px 4% 20px}
+h2{font-family:Amiri,serif;font-size:1.9rem;color:var(--gold2);margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{display:block;background:linear-gradient(160deg,var(--brown2),var(--brown));border:1px solid var(--line);border-radius:16px;padding:18px;transition:.3s;color:var(--ivory)}
+a.card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 28px rgba(212,170,85,.18)}
+.ic{font-size:1.9rem;display:block}.card small{color:var(--stone)}
+.msg{color:#ffb08a;margin:8px 0}.ok{color:#9be29b}
+.art{white-space:pre-wrap;background:var(--brown);border:1px solid var(--line);border-radius:16px;padding:20px}
+.opt{display:block;width:100%;text-align:right;margin:6px 0}
+.opt.good{background:#2d5a2d;color:#fff}.opt.bad{background:#6a2a1c;color:#fff}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:10px 0}.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+.backbar{max-width:1050px;margin:auto;padding:12px 4% 0;display:flex;justify-content:space-between;gap:8px}
+footer{text-align:center;padding:24px;color:var(--stone);border-top:1px solid var(--line);margin-top:30px;font-size:.85rem}
+.note{background:#3a2a10;border:1px dashed var(--gold);border-radius:12px;padding:8px 14px;font-size:.85rem;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div class="cl"></div>
+<svg class="l1" viewBox="0 0 2400 320" preserveAspectRatio="none"><defs><path id="m1" d="M0 200L100 150 200 185 330 110 460 175 560 130 700 190 830 120 960 180 1080 140 1200 200V320H0Z" fill="#3a2110"/></defs><use href="#m1"/><use href="#m1" x="1200"/></svg>
+<svg class="l2" viewBox="0 0 2400 320" preserveAspectRatio="none"><defs><path id="m2" d="M0 230L150 170 280 220 420 140 560 215 720 160 880 225 1020 165 1200 230V320H0Z" fill="#24140a"/></defs><use href="#m2"/><use href="#m2" x="1200"/></svg>
+<svg class="l3" viewBox="0 0 2400 320" preserveAspectRatio="none"><defs><g id="m3"><path d="M0 275L200 225 420 270 640 215 860 272 1040 230 1200 275V320H0Z" fill="#120a05"/><g fill="#120a05"><rect x="290" y="212" width="44" height="46"/><rect x="296" y="186" width="32" height="28"/><rect x="302" y="164" width="20" height="24"/><rect x="700" y="196" width="50" height="50"/><rect x="707" y="168" width="36" height="30"/><rect x="713" y="146" width="24" height="24"/><rect x="1000" y="214" width="40" height="44"/><rect x="1006" y="190" width="28" height="26"/></g><g fill="#f3d98b"><rect class="w" x="310" y="226" width="5" height="8"/><rect class="w" x="308" y="196" width="4" height="6" style="animation-delay:1s"/><rect class="w" x="722" y="212" width="5" height="8" style="animation-delay:.5s"/><rect class="w" x="723" y="178" width="4" height="6" style="animation-delay:1.6s"/><rect class="w" x="1016" y="228" width="5" height="8" style="animation-delay:2s"/></g></g></defs><use href="#m3"/><use href="#m3" x="1200"/></svg></div>
+<header><a class="logo" href="#home">تراث زهران</a><nav id="nav"></nav></header>
+<div id="app"></div>
+<footer>«نحفظ الماضي، نوثّق الحاضر، ونورّث الأصالة للأجيال القادمة»<br><a href="#rights">حقوق الملكية الفكرية</a> · © تراث زهران ZAHRAN HERITAGE</footer>
+<script>
+var SEC=[['villages','القرى والحصون','Villages & Forts','🏯','VIL'],['clothing','الملابس والأزياء','Clothing','🧵','CLO'],['ardah','العرضة الجنوبية','Southern Ardah','🥁','ARD'],['food','الأكلات الشعبية','Folk Food','🍲','FOD'],['coffee','القهوة والدلال','Coffee & Dallah','☕','COF'],['horses','الخيل والإبل','Horses & Camels','🐎','HOR'],['weaving','النقوش والمنسوجات','Patterns & Weaving','🔶','WEA'],['crafts','الحرف والأدوات','Crafts & Tools','⚒️','CRA'],['cars','السيارات والمواتر','Old Cars','🚙','CAR'],['history','التاريخ والعادات','History & Customs','📜','HIS'],['weapons','الأسلحة التراثية','Heritage Weapons','🗡️','WPN']];
+var QS=[['ما المشروب الذي يُقدَّم في الدلال؟',['القهوة العربية','الشاي المثلج','العصير','الحليب'],0],['أي مما يلي من الحيوانات المرتبطة بالتراث العربي؟',['الإبل','الدب القطبي','البطريق','الكنغر'],0],['القهوة العربية تُقدَّم في الضيافة عادةً في:',['فناجين صغيرة','أكواب كرتونية','زجاجات','أطباق عميقة'],0],['السدو يُصنَع من:',['الصوف والوبر','البلاستيك','الورق','الزجاج'],0],['العرضة فن أدائي يُؤدَّى بشكل:',['جماعي','فردي صامت','عبر الإنترنت فقط','تحت الماء'],0],['الحصون والقلاع تُصنَّف ضمن:',['العمارة التراثية','الأزياء','الأكلات','الألعاب'],0]];
+var K='zahran_demo_v1',S;
+function seed(){var a=SEC.map(function(s,i){return{id:'a'+i,code:s[4]+'-001',sec:s[0],title:'نموذج مقالة: '+s[1],body:'هذا نص تجريبي لقسم «'+s[1]+'». يضيف المؤسس المحتوى الحقيقي الموثق من لوحة التحكم، مع ذكر المصادر.',status:'published',at:Date.now()-i*1000}});
+return{users:[{id:'u0',name:'تركي سعود العطاوي الزهراني',email:'founder@demo',pw:'',role:'founder',points:0,favs:[],done:[]}],me:null,arts:a,log:[],n:20}}
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.arts)S=seed();if(!S.secs)S.secs=SEC;SEC=S.secs;if(!S.users.some(function(u){return u.id==='u1'}))S.users.push({id:'u1',name:'تركي (مؤسس + مبرمج)',email:'dev@demo',pw:'',role:'founder',dev:true,points:0,favs:[],done:[]});if(!S.sn)S.sn=1;if(!S.cfg)S.cfg={name:'تراث زهران',tag:'أصالة الماضي وفخر المستقبل',foot:'«نحفظ الماضي، نوثّق الحاضر، ونورّث الأصالة للأجيال القادمة»',rights:'الصور والنصوص والمواد الخارجية حقوقها لأصحابها، ويُذكر المصدر عند كل مادة. لا يجوز إعادة النشر دون إذن مكتوب.',gold:'#d4aa55'};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function me(){return S.users.filter(function(u){return u.id===S.me})[0]}
+function sec(sl){return SEC.filter(function(s){return s[0]===sl})[0]}
+function founder(){var u=me();return u&&u.role==='founder'}
+function log(w){S.log.unshift({who:me().name,w:w,at:Date.now()});save()}
+function artCard(a){return'<a class="card" href="#art-'+a.id+'"><small>'+esc(a.code)+'</small><br>'+esc(a.title)+'</a>'}
+var V={};
+V.home=function(){var pub=S.arts.filter(function(a){return a.status==='published'}).sort(function(a,b){return b.at-a.at}).slice(0,4);
+return'<div class="hero"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 90V50L120 20 240 55 380 10 520 60 680 25 840 62 1000 18 1120 50 1200 30V90z" fill="#241309"/><path d="M0 90V70L200 45 420 72 640 40 860 74 1080 48 1200 66V90z" fill="#0e0805"/></svg><div><h1>'+esc(S.cfg.name)+'</h1><p class="tag">'+esc(S.cfg.tag)+'</p><form class="row" id="sf"><input id="q" placeholder="ابحث في الموسوعة..."><button class="btn">بحث</button></form><a class="btn" href="#sections">اكتشف تراث زهران</a><a class="btn alt" href="#quiz">ابدأ التحدي</a></div></div><main><h2 id="sections">أقسام الموسوعة</h2><div class="grid">'+SEC.slice(0,12).map(secCard).join('')+'</div><p style="text-align:center;margin-top:14px"><a class="btn alt" href="#allsecs">كل الأقسام ('+SEC.length+')</a></p><h2>أحدث الإضافات</h2><div class="grid">'+pub.map(artCard).join('')+'</div></main>'};
+V.sec=function(sl){var s=sec(sl);if(!s)return V.nf();var l=S.arts.filter(function(a){return a.sec===sl&&a.status==='published'});
+return'<main><h2>'+s[3]+' '+s[1]+'</h2><div class="grid">'+(l.length?l.map(artCard).join(''):'<p>لا يوجد محتوى منشور بعد.</p>')+'</div><p style="margin-top:16px"><a href="#home">← الرئيسية</a></p></main>'};
+V.art=function(id){var a=S.arts.filter(function(x){return x.id===id})[0];if(!a||(a.status!=='published'&&!founder()))return V.nf();var u=me(),fav=u&&u.favs.indexOf(id)>-1;
+return'<main><small>'+esc(a.code)+' · <a href="#sec-'+a.sec+'">'+sec(a.sec)[1]+'</a></small><h2>'+esc(a.title)+'</h2><div class="art">'+esc(a.body)+'</div>'+(a.imgs||[]).map(function(m){return'<figure style="margin:14px 0"><img src="'+m.d+'" style="max-width:100%;border-radius:14px"><figcaption><small>'+esc(m.c)+'</small></figcaption></figure>'}).join('')+'<p style="margin-top:12px"><button class="btn" data-fav="'+id+'">'+(fav?'★ في المفضلة':'☆ أضف للمفضلة')+'</button>'+(staff()?' <a class="btn alt" href="#edit-'+id+'">تعديل</a>':'')+'</p></main>'};
+V.search=function(){var q=(S.q||'').trim().toLowerCase();var l=q?S.arts.filter(function(a){return a.status==='published'&&(a.title+a.body+a.code).toLowerCase().indexOf(q)>-1}):[];
+return'<main><h2>البحث في الموسوعة</h2><form class="row" id="sf"><input id="q" value="'+esc(S.q||'')+'" placeholder="كلمة البحث"><button class="btn">بحث</button></form><div class="grid">'+l.map(artCard).join('')+'</div>'+(q&&!l.length?'<p>لا توجد نتائج.</p>':'')+'</main>'};
+V.login=function(){return'<main style="max-width:430px"><h2>الدخول / إنشاء حساب</h2><div class="note">نسخة تجريبية: الحسابات تُحفظ في متصفحك فقط. الحماية الحقيقية تأتي مع Supabase عند النشر.</div><form id="lf"><input name="name" placeholder="الاسم (للحساب الجديد)"><input name="email" type="email" placeholder="البريد الإلكتروني" required><input name="pw" type="password" minlength="4" placeholder="كلمة المرور" required><button class="btn" name="go" value="in">دخول</button><button class="btn alt" name="go" value="up">إنشاء حساب</button></form><p class="msg" id="m"></p><hr style="border-color:var(--line);margin:16px 0"><button class="btn alt" id="dv">دخول تجريبي كمؤسس + مبرمج</button> <button class="btn alt" id="df">دخول تجريبي كمؤسس (لتجربة لوحة التحكم)</button></main>'};
+V.quiz=function(){var u=me();if(!u)return'<main><h2>المسابقات</h2><p><a href="#login">سجّل الدخول</a> للمشاركة وجمع النقاط.</p></main>';
+var i=u.done.length;if(i>=QS.length)return'<main><h2>المسابقات</h2><p>🎉 أنهيت جميع الأسئلة! نقاطك: <b>'+u.points+'</b></p><a class="btn" href="#board">المتصدرون</a></main>';
+var q=QS[i];return'<main><h2>المسابقة التراثية</h2><p>نقاطك: <b>'+u.points+'</b> · سؤال '+(i+1)+' من '+QS.length+'</p><div class="bar"><i style="width:'+(i/QS.length*100)+'%"></i></div><div class="card"><h3>'+q[0]+'</h3>'+q[1].map(function(o,n){return'<button class="btn alt opt" data-o="'+n+'">'+o+'</button>'}).join('')+'<div id="r"></div></div></main>'};
+V.board=function(){var l=S.users.slice().sort(function(a,b){return b.points-a.points});
+return'<main><h2>🏆 المتصدرون</h2><div class="grid" style="grid-template-columns:1fr">'+l.map(function(u,i){return'<div class="card">'+(i+1)+'. '+esc(u.name||'عضو')+' — <b>'+u.points+'</b> نقطة</div>'}).join('')+'</div></main>'};
+V.favs=function(){var u=me();if(!u)return V.login();var l=S.arts.filter(function(a){return u.favs.indexOf(a.id)>-1});
+return'<main><h2>★ مفضلتي</h2><div class="grid">'+(l.length?l.map(artCard).join(''):'<p>لم تضف شيئاً بعد.</p>')+'</div></main>'};
+V.admin=function(){if(!staff())return'<main><h2>غير مصرح</h2><p>هذه الصفحة للمؤسس فقط.</p></main>';
+var f=S.af||{q:'',s:''};var q=f.q.toLowerCase();var l=S.arts.filter(function(a){return(!f.s||a.sec===f.s)&&(!q||(a.code+a.title+a.body).toLowerCase().indexOf(q)>-1)});
+return'<main><h2>🔐 لوحة المؤسس</h2><p><a class="btn alt sm" href="#secadmin">إدارة الأقسام ('+SEC.length+')</a> <a class="btn alt sm" href="#members">الأعضاء والرتب</a> '+(isDev()?'<a class="btn alt sm" href="#dev">⌨️ لوحة المبرمج</a> ':'')+'<a class="btn alt sm" href="#settings">إعدادات الموقع</a></p><h3 style="color:var(--gold)">البحث الذكي في الأكواد والمحتوى</h3><form id="af"><input id="aq" value="'+esc(f.q)+'" placeholder="اكتب اسماً أو كوداً (مثال: VIL أو كود القرى)"><select id="as"><option value="">كل الأقسام</option>'+SEC.map(function(s){return'<option value="'+s[0]+'"'+(f.s===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select><button class="btn">بحث</button> <a class="btn alt" href="#edit-new">+ إضافة جديد</a></form><div class="grid" style="margin-top:14px">'+l.map(function(a){return'<a class="card" href="#edit-'+a.id+'"><small>'+esc(a.code)+' · '+(a.status==='published'?'منشور':'مسودة')+'</small><br>'+esc(a.title)+'</a>'}).join('')+'</div><h2>سجل التعديلات</h2><table>'+(S.log.slice(0,15).map(function(e){return'<tr><td>'+esc(e.who)+'</td><td>'+esc(e.w)+'</td><td>'+new Date(e.at).toLocaleString('ar-EG')+'</td></tr>'}).join('')||'<tr><td>لا توجد تعديلات بعد.</td></tr>')+'</table></main>'};
+V.edit=function(id){if(!staff())return V.admin();var a=id==='new'?{sec:S.presec||'villages',status:'draft',code:'',title:'',body:''}:S.arts.filter(function(x){return x.id===id})[0];if(!a)return V.nf();
+return'<main><h2>'+(id==='new'?'إضافة محتوى':'تعديل المحتوى')+'</h2><form id="ef" data-id="'+id+'"><input name="code" value="'+esc(a.code)+'" placeholder="الكود (اتركه فارغاً وسيُنشأ تلقائياً)"><input name="title" value="'+esc(a.title)+'" placeholder="العنوان" required><select name="sec">'+SEC.map(function(s){return'<option value="'+s[0]+'"'+(a.sec===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select><select name="status"><option value="published"'+(a.status==='published'?' selected':'')+'>منشور</option><option value="draft"'+(a.status==='draft'?' selected':'')+'>مسودة</option></select><textarea name="body" rows="9" placeholder="النص">'+esc(a.body)+'</textarea>'+(a.imgs||[]).map(function(m,i){return'<span><img src="'+m.d+'" style="height:60px;border-radius:8px"> <a data-ri="'+i+'">✕</a></span> '}).join('')+'<label>إضافة صور (من جهازك)</label><input name="imgs" type="file" accept="image/*" multiple><input name="credit" placeholder="اسم المصور / المصدر"><button class="btn">حفظ التعديلات</button>'+(id!=='new'?' <button type="button" class="btn alt" id="del">حذف</button>':'')+'</form></main>'};
+V.rights=function(){return'<main><h2>حقوق الملكية الفكرية</h2><p><b>اسم المشروع:</b> تراث زهران | ZAHRAN HERITAGE</p><p><b>المؤسس وصاحب المشروع:</b> تركي سعود العطاوي الزهراني (جميع الحقوق بما فيها البرمجة)</p><p><b>أعضاء الفريق:</b> زياد علي الزهراني – يزيد سعيد الزهراني (جميع الحقوق عدا البرمجة)</p><p style="margin-top:10px">'+esc(S.cfg.rights)+'</p></main>'};
+function readImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)}
+V.gallery=function(){var l=[];S.arts.forEach(function(a){if(a.status==='published')(a.imgs||[]).forEach(function(m){l.push([a,m])})});
+return'<main><h2>🖼️ معرض الصور</h2><div class="grid">'+(l.map(function(x){return'<a class="card" href="#art-'+x[0].id+'" style="padding:8px"><img src="'+x[1].d+'" style="width:100%;border-radius:10px"><small>'+esc(x[0].title)+'</small></a>'}).join('')||'<p>لا توجد صور بعد. أضفها من لوحة المؤسس داخل أي مقالة.</p>')+'</div></main>'};
+function staff(){var u=me();return!!u&&['editor','administrator','founder'].indexOf(u.role)>-1}
+function isDev(){var u=me();return!!u&&!!u.dev}
+function barHtml(k,p){if(k==='')k='home';var adm=['admin','edit','secadmin','settings','members','dev','secedit'],st=staff()&&adm.indexOf(k)<0,F=founder(),t='admin';
+if(k==='art')t='edit-'+p;else if(k==='sec'&&F)t='secedit-'+p;else if((k==='home'||k==='rights')&&F)t='settings';else if(k==='allsecs'&&F)t='secadmin';
+if(k==='home'&&!st)return'';
+return'<div class="backbar">'+(k==='home'?'<span></span>':'<a class="btn alt sm" id="bk">'+esc(S.cfg.back||'خلني أرجع يا بقعاء')+'</a>')+(st?'<a class="btn sm" href="#'+t+'">'+esc(S.cfg.eb||'خلني أعدل يولد 🌷')+'</a>':'')+'</div>'}
+V.secedit=function(sl){if(!founder())return V.admin();var s=sec(sl);if(!s)return V.nf();
+return'<main><h2>تعديل القسم</h2><form id="sef" data-s="'+sl+'"><input name="n" value="'+esc(s[1])+'" required><input name="e" value="'+esc(s[2])+'" placeholder="الاسم الإنجليزي"><input name="i" value="'+esc(s[3])+'" placeholder="أيقونة (إيموجي)"><button class="btn">حفظ</button> <a class="btn alt" href="#edit-new" id="addhere">+ مقالة في هذا القسم</a></form></main>'};
+V.members=function(){if(!founder())return V.admin();var L={member:'عضو',editor:'محرر',administrator:'مدير',founder:'مؤسس'};
+return'<main><h2>👥 الأعضاء والرتب</h2><div class="note">أعطِ أي عضو رتبة: محرر (يعدّل المقالات) أو مدير. خيار «مبرمج» يظهر للمبرمجين فقط.</div><div class="grid" style="grid-template-columns:1fr">'+S.users.map(function(u){var fx=u.role==='founder';return'<div class="card"><b>'+esc(u.name)+'</b> — '+L[u.role]+(u.dev?' ⌨️':'')+(fx?'':'<br><select data-ur="'+u.id+'"><option value="member">عضو</option><option value="editor"'+(u.role==='editor'?' selected':'')+'>محرر</option><option value="administrator"'+(u.role==='administrator'?' selected':'')+'>مدير</option></select>')+(isDev()?'<br><label><input type="checkbox" data-ud="'+u.id+'"'+(u.dev?' checked':'')+' style="width:auto"> مبرمج</label>':'')+'</div>'}).join('')+'</div></main>'};
+V.dev=function(){if(!isDev())return'<main><h2>غير مصرح</h2><p>هذه اللوحة للمبرمجين فقط.</p></main>';
+return'<main><h2>⌨️ لوحة المبرمج</h2><div class="note">خيارات تقنية تظهر للمبرمجين فقط.</div><h3 style="color:var(--gold)">CSS مخصص</h3><textarea id="css" rows="6" placeholder="body{...}">'+esc(S.css||'')+'</textarea><button class="btn" id="csave">تطبيق</button><h3 style="color:var(--gold);margin-top:16px">نسخ احتياطي واستعادة (JSON)</h3><textarea id="js" rows="8">'+esc(JSON.stringify(S))+'</textarea><button class="btn" id="jload">استعادة من النص</button> <button class="btn alt" id="jreset">مسح كل البيانات</button><p class="ok" id="dm"></p></main>'};
+function applyCfg(){var c=S.cfg;document.querySelector('.logo').textContent=c.name;document.querySelector('footer').firstChild.textContent=c.foot;document.documentElement.style.setProperty('--gold',c.gold);var st=document.getElementById('ucss');if(!st){st=document.createElement('style');st.id='ucss';document.head.appendChild(st)}st.textContent=S.css||'';var b=document.getElementById('bg'),m=c.bg||'mountains';b.querySelectorAll('svg,.cl').forEach(function(x){x.style.display=m==='mountains'?'':'none'});b.style.background=m==='plain'?'#0e0805':(m==='image'&&c.bgimg?'linear-gradient(rgba(14,8,5,.5),rgba(14,8,5,.75)),url("'+c.bgimg+'") center/cover':'')}
+function autoCode(s){var x=sec(s),n=S.arts.filter(function(a){return a.sec===s}).length+1;return(x?x[4]:'GEN')+'-'+String(n).padStart(3,'0')}
+V.settings=function(){if(!founder())return V.admin();var c=S.cfg;return'<main><h2>⚙️ إعدادات الموقع</h2><div class="note">عدّل نصوص الموقع وألوانه من هنا بدون أي كود.</div><form id="cf"><label>اسم الموقع</label><input name="name" value="'+esc(c.name)+'"><label>العبارة الترحيبية</label><input name="tag" value="'+esc(c.tag)+'"><label>عبارة أسفل الموقع</label><input name="foot" value="'+esc(c.foot)+'"><label>نص صفحة الحقوق</label><textarea name="rights" rows="4">'+esc(c.rights)+'</textarea><label>نص زر التعديل</label><input name="eb" value="'+esc(c.eb||'خلني أعدل يولد 🌷')+'"><label>نص زر الرجوع</label><input name="back" value="'+esc(c.back||'خلني أرجع يا بقعاء')+'"><label>اللون الذهبي</label><input name="gold" type="color" value="'+esc(c.gold)+'" style="height:46px"><label>الخلفية</label><select name="bg"><option value="mountains">جبال متحركة</option><option value="plain">بسيطة داكنة</option><option value="image">صورة خاصة بي</option></select><label>ارفع صورة خلفية (اختياري)</label><input name="bgf" type="file" accept="image/*"><button class="btn">حفظ</button></form><p class="ok" id="cm"></p></main>'};
+function secCard(s){return'<a class="card" href="#sec-'+s[0]+'"><i class="ic">'+s[3]+'</i><b>'+esc(s[1])+'</b><small>'+esc(s[2])+'</small></a>'}
+V.allsecs=function(){var q=(S.sq||'').toLowerCase(),l=SEC.filter(function(s){return!q||(s[1]+s[2]).toLowerCase().indexOf(q)>-1}),n=S.sp||60;
+return'<main><h2>كل الأقسام ('+SEC.length+')</h2><form class="row" id="qf"><input id="qq" value="'+esc(S.sq||'')+'" placeholder="ابحث عن قسم..."><button class="btn">بحث</button></form><div class="grid">'+l.slice(0,n).map(secCard).join('')+'</div>'+(l.length>n?'<p style="text-align:center;margin-top:14px"><button class="btn" id="more">عرض المزيد ('+(l.length-n)+')</button></p>':'')+'</main>'};
+V.secadmin=function(){if(!founder())return V.admin();var q=(S.sq2||'').toLowerCase(),l=SEC.filter(function(s){return!q||(s[1]+s[2]).toLowerCase().indexOf(q)>-1}).slice(0,40);
+return'<main><h2>إدارة الأقسام ('+SEC.length+')</h2><div class="note">أضف عدداً غير محدود من الأقسام. للإضافة الجماعية اكتب كل قسم في سطر: الاسم العربي | الاسم الإنجليزي (اختياري)</div><form id="bf"><textarea name="t" rows="7" placeholder="مثال:&#10;الخناجر والجنابي | Daggers&#10;المزارع والمدرجات"></textarea><button class="btn">إضافة الأقسام</button></form><form class="row" id="sq2f" style="margin-top:14px"><input id="sq2" value="'+esc(S.sq2||'')+'" placeholder="ابحث في الأقسام"><button class="btn">بحث</button></form><table>'+l.map(function(s){var n=S.arts.filter(function(a){return a.sec===s[0]}).length;return'<tr><td>'+s[3]+' '+esc(s[1])+'</td><td>'+n+' مقالة</td><td><a data-ds="'+s[0]+'">حذف</a></td></tr>'}).join('')+'</table></main>'};
+V.nf=function(){return'<main><h2>الصفحة غير موجودة</h2><a class="btn" href="#home">الرئيسية</a></main>'};
+function route(){var h=(location.hash||'#home').slice(1),i=h.indexOf('-'),k=i>-1?h.slice(0,i):h,p=i>-1?h.slice(i+1):'';
+var u=me();applyCfg();document.getElementById('nav').innerHTML='<a href="#home">الرئيسية</a><a href="#allsecs">الأقسام</a><a href="#gallery">المعرض</a><a href="#quiz">المسابقات</a><a href="#board">المتصدرون</a><a href="#favs">المفضلة</a>'+(isDev()?'<a href="#dev">⌨️ المبرمج</a>':'')+(staff()?'<a href="#admin">لوحة المؤسس</a>':'')+(u?'<a id="out">خروج ('+esc(u.name.split(' ')[0])+')</a>':'<a href="#login">دخول</a>');
+window._n=(window._n||0)+1;var vh=(V[k]||V.nf)(p);document.getElementById('app').innerHTML=barHtml(k,p)+vh;window.scrollTo(0,0);bind();var bk=document.getElementById('bk');if(bk)bk.onclick=function(){if(window._n>1)history.back();else go('home')}}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function bind(){var $=function(i){return document.getElementById(i)};
+if($('out'))$('out').onclick=function(){S.me=null;save();go('home')};
+if($('sf'))$('sf').onsubmit=function(e){e.preventDefault();S.q=$('q').value;save();go('search')};
+if($('dv'))$('dv').onclick=function(){S.me='u1';save();go('admin')};
+if($('df'))$('df').onclick=function(){S.me='u0';save();go('admin')};
+if($('lf'))$('lf').onsubmit=function(e){e.preventDefault();var f=e.target,em=f.email.value.trim().toLowerCase(),pw=f.pw.value,act=e.submitter&&e.submitter.value,m=$('m');
+var ex=S.users.filter(function(u){return u.email===em})[0];
+if(act==='up'){if(ex){m.textContent='هذا البريد مسجل مسبقاً.';return}S.users.push({id:'u'+Date.now(),name:f.name.value||'عضو',email:em,pw:pw,role:'member',points:0,favs:[],done:[]});S.me=S.users[S.users.length-1].id}
+else{if(!ex||ex.pw!==pw||ex.role==='founder'){m.textContent='بيانات الدخول غير صحيحة.';return}S.me=ex.id}
+save();go('home')};
+document.querySelectorAll('[data-fav]').forEach(function(b){b.onclick=function(){var u=me();if(!u)return go('login');var id=b.dataset.fav,i=u.favs.indexOf(id);i>-1?u.favs.splice(i,1):u.favs.push(id);save();route()}});
+document.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){var u=me(),q=QS[u.done.length],n=+b.dataset.o,ok=n===q[2];
+document.querySelectorAll('[data-o]').forEach(function(x){x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('good')});if(!ok)b.classList.add('bad');
+u.done.push(1);if(ok)u.points+=10;save();$('r').innerHTML='<p class="'+(ok?'ok':'msg')+'">'+(ok?'✅ إجابة صحيحة +10 نقاط':'❌ إجابة خاطئة')+'</p><button class="btn" id="nx">التالي</button>';$('nx').onclick=route}});
+if($('cf'))$('cf').bg.value=S.cfg.bg||'mountains';
+if($('cf'))$('cf').onsubmit=function(e){e.preventDefault();var f=e.target;var fl=f.bgf&&f.bgf.files[0];if(fl&&!f._r){readImg(fl,function(d){S.cfg.bgimg=d;S.cfg.bg='image';f._r=1;f.bgf.value='';f.requestSubmit()});return}if(!f._r)S.cfg.bg=f.bg.value;f._r=0;['name','tag','foot','rights','gold','back','eb'].forEach(function(k){S.cfg[k]=f[k].value});log('تعديل إعدادات الموقع');save();route();document.getElementById('cm').textContent='تم الحفظ ✅'};
+document.querySelectorAll('[data-ri]').forEach(function(b){b.onclick=function(){var a=S.arts.filter(function(x){return x.id===$('ef').dataset.id})[0];a.imgs.splice(+b.dataset.ri,1);save();route()}});
+document.querySelectorAll('[data-ur]').forEach(function(b){b.onchange=function(){var u=S.users.filter(function(x){return x.id===b.dataset.ur})[0];u.role=b.value;log('تغيير رتبة '+u.name);save();route()}});
+document.querySelectorAll('[data-ud]').forEach(function(b){b.onchange=function(){if(!isDev())return;var u=S.users.filter(function(x){return x.id===b.dataset.ud})[0];u.dev=b.checked;log('تغيير صلاحية البرمجة: '+u.name);save();route()}});
+if($('sef'))$('sef').onsubmit=function(e){e.preventDefault();var f=e.target,s=sec(f.dataset.s);s[1]=f.n.value;s[2]=f.e.value;s[3]=f.i.value||s[3];log('تعديل قسم: '+s[1]);save();go('sec-'+s[0])};
+if($('addhere'))$('addhere').onclick=function(){S.presec=$('sef').dataset.s};
+if($('csave'))$('csave').onclick=function(){S.css=$('css').value;save();applyCfg();$('dm').textContent='تم التطبيق ✅'};
+if($('jload'))$('jload').onclick=function(){try{var d=JSON.parse($('js').value);if(!d.arts||!d.users)throw 0;S=d;if(!S.secs)S.secs=SEC;SEC=S.secs;save();route()}catch(x){$('dm').textContent='نص غير صالح'}};
+if($('jreset'))$('jreset').onclick=function(){var b=$('jreset');if(!b.dataset.c){b.dataset.c=1;b.textContent='اضغط مرة أخرى للتأكيد';return}try{localStorage.removeItem(K)}catch(x){}location.reload()};
+if($('qf'))$('qf').onsubmit=function(e){e.preventDefault();S.sq=$('qq').value;S.sp=60;save();route()};
+if($('more'))$('more').onclick=function(){S.sp=(S.sp||60)+60;save();route()};
+if($('sq2f'))$('sq2f').onsubmit=function(e){e.preventDefault();S.sq2=$('sq2').value;save();route()};
+if($('bf'))$('bf').onsubmit=function(e){e.preventDefault();var ls=e.target.t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean),ic=['📚','🏺','🗺️','🪔','🌿','🎖️','🪶','🏔️'];
+ls.forEach(function(x){var p=x.split('|'),n=S.sn++;SEC.push(['x'+n,p[0].trim(),(p[1]||'').trim(),ic[n%ic.length],'SC'+n])});
+if(ls.length)log('إضافة '+ls.length+' قسم');save();S.sq2='';route()};
+document.querySelectorAll('[data-ds]').forEach(function(b){b.onclick=function(){var s=b.dataset.ds;if(S.arts.some(function(a){return a.sec===s})){b.textContent='به مقالات، انقلها أولاً';return}
+SEC.splice(SEC.findIndex(function(x){return x[0]===s}),1);log('حذف قسم');save();route()}});
+if($('af'))$('af').onsubmit=function(e){e.preventDefault();S.af={q:$('aq').value,s:$('as').value};route()};
+if($('ef'))$('ef').onsubmit=function(e){e.preventDefault();var f=e.target;var fs=[].slice.call(f.imgs.files);if(fs.length&&!f._r){var out=[],k=0;fs.forEach(function(fl){readImg(fl,function(d){out.push({d:d,c:f.credit.value});if(++k===fs.length){f._im=out;f._r=1;f.imgs.value='';f.requestSubmit()}})});return}var id=f.dataset.id,row={code:f.code.value||autoCode(f.sec.value),title:f.title.value,sec:f.sec.value,status:f.status.value,body:f.body.value};
+if(id==='new'){row.id='a'+(S.n++);row.at=Date.now();row.imgs=f._im||[];S.arts.push(row);log('إضافة: '+row.title)}else{var a=S.arts.filter(function(x){return x.id===id})[0];Object.assign(a,row);if(f._im)a.imgs=(a.imgs||[]).concat(f._im);log('تعديل: '+row.title)}
+save();go('admin')};
+if($('del'))$('del').onclick=function(){var id=$('ef').dataset.id;if(!$('del').dataset.c){$('del').dataset.c=1;$('del').textContent='اضغط مرة أخرى للتأكيد';return}
+var a=S.arts.filter(function(x){return x.id===id})[0];S.arts=S.arts.filter(function(x){return x.id!==id});log('حذف: '+a.title);go('admin')}}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
