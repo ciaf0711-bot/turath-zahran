@@ -253,5 +253,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(\`Mishkat Al-Noor running on port \${PORT}\`);
+  console.log(`Mishkat Al-Noor running on port ${PORT}`);
 });
