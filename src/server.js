@@ -5,7 +5,8 @@ const { verifyToken, parseCookies } = require('./auth');
 const { readStore, writeStore } = require('./db');
 
 const PORT = Number(process.env.PORT) || 8080;
-const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+const ROOT_DIR = __dirname;
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
@@ -65,8 +66,7 @@ const routes = {
   products: require('./routes/products'),
   orders: require('./routes/orders'),
   announcements: require('./routes/announcements'),
-  uploads: require('./routes/uploads'),
-  favorites: require('./routes/favorites')
+  uploads: require('./routes/uploads')
 };
 
 const server = http.createServer(async (req, res) => {
@@ -91,7 +91,6 @@ const server = http.createServer(async (req, res) => {
   if (pathname.startsWith('/api/orders')) return routes.orders(ctx);
   if (pathname.startsWith('/api/announcements')) return routes.announcements(ctx);
   if (pathname.startsWith('/api/uploads')) return routes.uploads(ctx);
-  if (pathname.startsWith('/api/favorites')) return routes.favorites(ctx);
 
   if (pathname === '/' || pathname === '/index.html') {
     if (serveStaticFile(res, path.join(PUBLIC_DIR, 'index.html'))) return;
@@ -103,5 +102,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Mishkat Al-Noor store running on port ${PORT}`);
+  console.log(`Mishkat Al-Noor running on port ${PORT}`);
 });
