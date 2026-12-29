@@ -1,11 +1,28 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { verifyToken, parseCookies } = require('./auth');
-const { readStore, writeStore } = require('./db');
+
+function resolveModule(candidates) {
+  for (const candidate of candidates) {
+    if (fs.existsSync(`${candidate}.js`) || fs.existsSync(candidate)) {
+      return require(candidate);
+    }
+  }
+  throw new Error(`Missing module. Checked: ${candidates.join(', ')}`);
+}
+
+const { verifyToken, parseCookies } = resolveModule([
+  path.join(__dirname, 'auth'),
+  path.join(__dirname, '..', 'auth')
+]);
+
+const { readStore, writeStore } = resolveModule([
+  path.join(__dirname, 'db'),
+  path.join(__dirname, '..', 'db')
+]);
 
 const PORT = Number(process.env.PORT) || 8080;
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -62,11 +79,26 @@ const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 </svg>`;
 
 const routes = {
-  auth: require('./routes/auth'),
-  products: require('./routes/products'),
-  orders: require('./routes/orders'),
-  announcements: require('./routes/announcements'),
-  uploads: require('./routes/uploads')
+  auth: resolveModule([
+    path.join(__dirname, 'routes', 'auth'),
+    path.join(ROOT_DIR, 'routes', 'auth')
+  ]),
+  products: resolveModule([
+    path.join(__dirname, 'routes', 'products'),
+    path.join(ROOT_DIR, 'routes', 'products')
+  ]),
+  orders: resolveModule([
+    path.join(__dirname, 'routes', 'orders'),
+    path.join(ROOT_DIR, 'routes', 'orders')
+  ]),
+  announcements: resolveModule([
+    path.join(__dirname, 'routes', 'announcements'),
+    path.join(ROOT_DIR, 'routes', 'announcements')
+  ]),
+  uploads: resolveModule([
+    path.join(__dirname, 'routes', 'uploads'),
+    path.join(ROOT_DIR, 'routes', 'uploads')
+  ])
 };
 
 const server = http.createServer(async (req, res) => {
