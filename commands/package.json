@@ -1,6 +1,8 @@
+
 {
-  "name": "windy-town-bot",
+  "name": "ticket-bot",
   "version": "1.0.0",
+  "description": "Discord Ticket Bot",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
