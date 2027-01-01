@@ -12,53 +12,18 @@ const commands = [
   new SlashCommandBuilder()
     .setName("setup-ticket")
     .setDescription("إرسال لوحة التذاكر")
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
-
-  new SlashCommandBuilder()
-    .setName("claim")
-    .setDescription("استلام التذكرة"),
-
-  new SlashCommandBuilder()
-    .setName("close")
-    .setDescription("قفل التذكرة"),
-
-  new SlashCommandBuilder()
-    .setName("reopen")
-    .setDescription("إعادة فتح التذكرة"),
-
-  new SlashCommandBuilder()
-    .setName("delete")
-    .setDescription("حذف التذكرة"),
-
-  new SlashCommandBuilder()
-    .setName("priority")
-    .setDescription("تحديد أهمية التذكرة")
-    .addStringOption(option =>
-      option.setName("level")
-        .setDescription("الأهمية")
-        .setRequired(true)
-        .addChoices(
-          { name: "عادية", value: "normal" },
-          { name: "هامة", value: "important" },
-          { name: "مستعجلة", value: "urgent" }
-        )
-    ),
-
-  new SlashCommandBuilder()
-    .setName("points")
-    .setDescription("عرض نقاط الإداريين"),
-
-  new SlashCommandBuilder()
-    .setName("rename")
-    .setDescription("تغيير اسم التذكرة")
-    .addStringOption(option =>
-      option.setName("name")
-        .setDescription("الاسم الجديد")
-        .setRequired(true)
+    .setDefaultMemberPermissions(
+      PermissionFlagsBits.ManageGuild
     )
 ].map(command => command.toJSON());
 
 async function main() {
+  if (!process.env.BOT_TOKEN ||
+      !process.env.CLIENT_ID ||
+      !process.env.GUILD_ID) {
+    throw new Error("Missing environment variables");
+  }
+
   const rest = new REST({ version: "10" })
     .setToken(process.env.BOT_TOKEN);
 
@@ -70,7 +35,10 @@ async function main() {
     { body: commands }
   );
 
-  console.log("Slash commands registered successfully!");
+  console.log("Ticket command registered successfully!");
 }
 
-main().catch(console.error);
+main().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
