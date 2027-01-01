@@ -14,8 +14,7 @@ const {
 
 const client = new Client({
   intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers
+    GatewayIntentBits.Guilds
   ],
   partials: [Partials.Channel]
 });
@@ -47,24 +46,33 @@ const TICKET_TYPES = {
   }
 };
 
-client.once("ready", () => {
+client.once("clientReady", () => {
   console.log(`Bot Online: ${client.user.tag}`);
 });
 
 client.on("interactionCreate", async interaction => {
   try {
-
-    // أمر نشر لوحة التذاكر
-    if (interaction.isChatInputCommand()) {
-      if (interaction.commandName !== "setup-ticket") return;
+    // نشر لوحة التذاكر
+    if (
+      interaction.isChatInputCommand() &&
+      interaction.commandName === "setup-ticket"
+    ) {
+      if (!interaction.memberPermissions?.has(
+        PermissionFlagsBits.ManageGuild
+      )) {
+        return interaction.reply({
+          content: "ليس لديك صلاحية نشر لوحة التذاكر.",
+          ephemeral: true
+        });
+      }
 
       const embed = new EmbedBuilder()
         .setColor(0x202225)
         .setTitle("🎟️ | Windy Town (Ticket)")
         .setDescription(
           "**مرحباً بك في نظام التذاكر الخاص بـ Windy Town.**\n\n" +
-          "الرجاء اختيار القسم المناسب من القائمة بالأسفل لفتح تذكرة.\n\n" +
-          "يرجى توضيح طلبك بعد فتح التذكرة، وسيتم الرد عليك من قبل الإدارة."
+          "يرجى اختيار القسم المناسب من القائمة بالأسفل لفتح تذكرة.\n\n" +
+          "يرجى توضيح طلبك بعد فتح التذكرة وانتظار رد الإدارة."
         )
         .setFooter({
           text: "Windy Town • Ticket System"
@@ -84,18 +92,17 @@ client.on("interactionCreate", async interaction => {
 
       const row = new ActionRowBuilder().addComponents(menu);
 
-      await interaction.reply({
+      return interaction.reply({
         embeds: [embed],
         components: [row]
       });
-
-      return;
     }
 
-    // اختيار قسم التذكرة
-    if (interaction.isStringSelectMenu()) {
-      if (interaction.customId !== "ticket_select") return;
-
+    // اختيار القسم
+    if (
+      interaction.isStringSelectMenu() &&
+      interaction.customId === "ticket_select"
+    ) {
       await interaction.deferReply({ ephemeral: true });
 
       const selectedType = interaction.values[0];
@@ -108,7 +115,7 @@ client.on("interactionCreate", async interaction => {
       const channels = await interaction.guild.channels.fetch();
 
       const existing = channels.find(channel =>
-        channel.type === ChannelType.GuildText &&
+        channel?.type === ChannelType.GuildText &&
         channel.topic?.includes(`ticket-owner:${interaction.user.id}`)
       );
 
@@ -123,44 +130,43 @@ client.on("interactionCreate", async interaction => {
         .replace(/[^a-z0-9]/g, "")
         .slice(0, 15) || "user";
 
+      const permissionOverwrites = [
+        {
+          id: interaction.guild.id,
+          deny: [PermissionFlagsBits.ViewChannel]
+        },
+        {
+          id: interaction.user.id,
+          allow: [
+            PermissionFlagsBits.ViewChannel,
+            PermissionFlagsBits.SendMessages,
+            PermissionFlagsBits.ReadMessageHistory,
+            PermissionFlagsBits.AttachFiles,
+            PermissionFlagsBits.EmbedLinks
+          ]
+        }
+      ];
+
+      for (const roleId of new Set([
+        STAFF_ROLE_ID,
+        OWNER_ROLE_ID
+      ].filter(Boolean))) {
+        permissionOverwrites.push({
+          id: roleId,
+          allow: [
+            PermissionFlagsBits.ViewChannel,
+            PermissionFlagsBits.SendMessages,
+            PermissionFlagsBits.ReadMessageHistory
+          ]
+        });
+      }
+
       const channel = await interaction.guild.channels.create({
         name: `${selectedType}-${safeUsername}`,
         type: ChannelType.GuildText,
         topic: `ticket-owner:${interaction.user.id} | ticket-type:${selectedType}`,
         parent: TICKET_CATEGORY_ID || undefined,
-
-        permissionOverwrites: [
-          {
-            id: interaction.guild.id,
-            deny: [PermissionFlagsBits.ViewChannel]
-          },
-          {
-            id: interaction.user.id,
-            allow: [
-              PermissionFlagsBits.ViewChannel,
-              PermissionFlagsBits.SendMessages,
-              PermissionFlagsBits.ReadMessageHistory,
-              PermissionFlagsBits.AttachFiles,
-              PermissionFlagsBits.EmbedLinks
-            ]
-          },
-          ...(STAFF_ROLE_ID ? [{
-            id: STAFF_ROLE_ID,
-            allow: [
-              PermissionFlagsBits.ViewChannel,
-              PermissionFlagsBits.SendMessages,
-              PermissionFlagsBits.ReadMessageHistory
-            ]
-          }] : []),
-          ...(OWNER_ROLE_ID && OWNER_ROLE_ID !== STAFF_ROLE_ID ? [{
-            id: OWNER_ROLE_ID,
-            allow: [
-              PermissionFlagsBits.ViewChannel,
-              PermissionFlagsBits.SendMessages,
-              PermissionFlagsBits.ReadMessageHistory
-            ]
-          }] : [])
-        ]
+        permissionOverwrites
       });
 
       const ticketEmbed = new EmbedBuilder()
@@ -168,7 +174,7 @@ client.on("interactionCreate", async interaction => {
         .setTitle(`${ticketInfo.emoji} ${ticketInfo.label}`)
         .setDescription(
           `مرحباً ${interaction.user}!\n\n` +
-          `تم فتح تذكرتك في قسم **${ticketInfo.label}**.\n` +
+          `تم فتح تذكرتك في قسم **${ticketInfo.label}**.\n\n` +
           "يرجى كتابة تفاصيل طلبك وانتظار رد الإدارة."
         )
         .addFields(
@@ -201,7 +207,8 @@ client.on("interactionCreate", async interaction => {
   } catch (error) {
     console.error("Ticket System Error:", error);
 
-    const message = "حدث خطأ أثناء تنفيذ الطلب. تأكد من صلاحيات البوت.";
+    const message =
+      "حدث خطأ أثناء تنفيذ الطلب. تأكد من صلاحيات البوت وإعدادات السيرفر.";
 
     if (interaction.deferred || interaction.replied) {
       await interaction.editReply(message).catch(() => {});
@@ -214,4 +221,6 @@ client.on("interactionCreate", async interaction => {
   }
 });
 
-client.login(process.env.BOT_TOKEN);
+client.login(process.env.BOT_TOKEN).catch(error => {
+  console.error("Bot Login Error:", error);
+});
