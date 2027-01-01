@@ -1,0 +1,10 @@
+
+{
+  "prefix": "-",
+  "token": "PUT_BOT_TOKEN_HERE",
+  "guildId": "",
+  "adminRoleIds": [],
+  "ticketCategoryId": "",
+  "ticketTypes": [],
+  "ticketCounter": 0
+}
