@@ -18,27 +18,39 @@ const commands = [
 ].map(command => command.toJSON());
 
 async function main() {
-  if (!process.env.BOT_TOKEN ||
-      !process.env.CLIENT_ID ||
-      !process.env.GUILD_ID) {
-    throw new Error("Missing environment variables");
+  const { BOT_TOKEN, CLIENT_ID, GUILD_ID } = process.env;
+
+  if (!BOT_TOKEN || !CLIENT_ID || !GUILD_ID) {
+    throw new Error(
+      "تأكد من BOT_TOKEN و CLIENT_ID و GUILD_ID في Railway Variables"
+    );
   }
 
-  const rest = new REST({ version: "10" })
-    .setToken(process.env.BOT_TOKEN);
+  console.log("Starting slash command registration...");
 
-  await rest.put(
+  const rest = new REST({ version: "10" })
+    .setToken(BOT_TOKEN);
+
+  const result = await rest.put(
     Routes.applicationGuildCommands(
-      process.env.CLIENT_ID,
-      process.env.GUILD_ID
+      CLIENT_ID,
+      GUILD_ID
     ),
     { body: commands }
   );
 
-  console.log("Ticket command registered successfully!");
+  console.log("Successfully registered commands:");
+  console.log(result.map(command => command.name));
 }
 
 main().catch(error => {
-  console.error(error);
+  console.error("COMMAND REGISTRATION FAILED:");
+
+  console.error({
+    message: error.message,
+    code: error.code,
+    status: error.status
+  });
+
   process.exit(1);
 });
